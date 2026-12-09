@@ -2,12 +2,12 @@ import { ArrowRight, Download, ImagePlus, Layers3, Menu, MoveUpRight, ScanLine, 
 import { useState } from 'react'
 
 const t = {
-    navProduct: 'Platform', navHow: 'How it works', navArtists: 'For tattoo artists',
+    navProduct: 'Platform', navHow: 'How it works', navArtists: 'For artists',
     signIn: 'Sign in', getStarted: 'Try it free',
     eyebrow: 'A MORE THOUGHTFUL TATTOO STENCIL WORKSPACE',
-    titleA: 'Bring your vision.', titleB: 'Perfect every line', titleC: 'with STENZY.' ,
-    description: 'Turn your tattoo references into clean, precise stencil drafts. Refine the details, stay in control, and prepare your artwork for the next step in your studio.',
-    primary: 'Explore STENZY', secondary: 'Discover the workflow',
+    titleA: 'A stencil', titleB: 'made for the skin.', titleC: '' ,
+    description: 'From Image to Perfect Stencil. Turn portraits, drawings and tattoo references into precise stencil drafts, then refine every detail before you print.' ,
+    primary: 'Start your free trial', secondary: 'See pricing',
     note: 'Your artwork stays yours. Your eye stays in control.',
     previewLabel: 'FROM REFERENCE TO STENCIL', original: 'Original', result: 'Stencil preview',
     ready: 'READY TO REFINE', precision: 'Your eye is the final tool',
@@ -24,7 +24,7 @@ const t = {
     ctaTitle: 'Make room for better work.',
     ctaText: 'Bring your reference and discover a more considered way to prepare your stencil artwork.',
     ctaButton: 'Explore the workflow',
-    footer: 'From Image to Perfect Stencil.', footerNote: 'Designed around the artist’s eye. Built for the details.',
+    footer: 'From Image to Perfect Stencil.', footerNote: 'A focused stencil workspace for professional tattoo artists.',
     privacy: 'Privacy', terms: 'Terms',
   }
 
@@ -79,7 +79,7 @@ export default function App() {
           </nav>
           <div className="header-actions">
             <a className="sign-in" href="#sign-in">{t.signIn}</a>
-            <a className="button button-small" href="#how-it-works">{t.getStarted}<ArrowRight size={15} /></a>
+            <a className="button button-small" href="#pricing">{t.getStarted}<ArrowRight size={15} /></a>
           </div>
           <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -93,8 +93,8 @@ export default function App() {
           <h1>{t.titleA}<br /><span>{t.titleB}</span> {t.titleC}</h1>
           <p className="hero-description">{t.description}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#how-it-works">{t.primary}<ArrowRight size={17} /></a>
-            <a className="text-link" href="#how-it-works">{t.secondary}<MoveUpRight size={16} /></a>
+            <a className="button button-primary" href="#pricing">{t.primary}<ArrowRight size={17} /></a>
+            <a className="text-link" href="#pricing">{t.secondary}<MoveUpRight size={16} /></a>
           </div>
           <div className="hero-note"><ShieldCheck size={16} />{t.note}</div>
         </div>
@@ -132,6 +132,38 @@ export default function App() {
             <article className="feature-card"><div className="feature-icon"><ScanLine size={21} /></div><h3>{t.feature2}</h3><p>{t.feature2Text}</p></article>
             <article className="feature-card"><div className="feature-icon"><Download size={21} /></div><h3>{t.feature3}</h3><p>{t.feature3Text}</p></article>
           </div>
+        </div>
+      </section>
+
+      <section className="section-shell pricing-section" id="pricing">
+        <div className="section-heading">
+          <div className="eyebrow">SIMPLE, STUDIO-READY PLANS</div>
+          <h2>Choose the room you need to create.</h2>
+          <p>Start with the tools that fit your workflow. Upgrade as your stencil work grows.</p>
+        </div>
+        <div className="pricing-grid">
+          <article className="price-card">
+            <span className="price-name">Hobby</span><p className="price-description">For artists exploring a smarter stencil workflow.</p>
+            <div className="price-amount">$14<span>/ month</span></div>
+            <div className="trial-note">7-day free trial · Card required to start</div>
+            <ul><li>AI stencil generation</li><li>Core refinement tools</li><li>High-resolution downloads</li></ul>
+            <a className="button button-primary price-button" href="#sign-up">Start 7-day free trial <ArrowRight size={16}/></a>
+            <p className="billing-note">After the trial, $14/month. Cancel before the trial ends to avoid being charged. Checkout is not active yet.</p>
+          </article>
+          <article className="price-card price-card-featured">
+            <span className="price-name">Pro</span><p className="price-description">For working tattoo artists who need more control.</p>
+            <div className="price-amount">$29<span>/ month</span></div>
+            <ul><li>Everything in Hobby</li><li>Advanced stencil controls</li><li>More monthly generations</li><li>Priority processing</li></ul>
+            <a className="button button-primary price-button" href="#sign-up">Coming soon</a>
+            <p className="billing-note">Plan preview. Subscription checkout is not active yet.</p>
+          </article>
+          <article className="price-card">
+            <span className="price-name">Studio</span><p className="price-description">For studios and high-volume creative workflows.</p>
+            <div className="price-amount">$69<span>/ month</span></div>
+            <ul><li>Everything in Pro</li><li>Studio workflow tools</li><li>Highest generation allowance</li><li>Team-ready workspace features</li></ul>
+            <a className="button button-dark price-button" href="#sign-up">Coming soon</a>
+            <p className="billing-note">Plan preview. Subscription checkout is not active yet.</p>
+          </article>
         </div>
       </section>
 
