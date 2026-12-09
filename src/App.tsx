@@ -1,10 +1,7 @@
 import { ArrowRight, Download, ImagePlus, Layers3, Menu, MoveUpRight, ScanLine, ShieldCheck, Sparkles, WandSparkles, X } from 'lucide-react'
 import { useState } from 'react'
 
-type Language = 'en' | 'fr'
-
-const copy = {
-  en: {
+const t = {
     navProduct: 'Product', navHow: 'How it works', navArtists: 'For artists',
     signIn: 'Sign in', getStarted: 'Try it free',
     eyebrow: 'THE TATTOO STENCIL WORKSPACE',
@@ -29,34 +26,7 @@ const copy = {
     ctaButton: 'Get started for free',
     footer: 'The tattoo stencil studio.', footerNote: 'Designed for artists. Built for the details.',
     privacy: 'Privacy', terms: 'Terms',
-  },
-  fr: {
-    navProduct: 'Le produit', navHow: 'Fonctionnement', navArtists: 'Pour les tatoueurs',
-    signIn: 'Connexion', getStarted: 'Essayer gratuitement',
-    eyebrow: 'LE STUDIO DE POCHOIRS DE TATOUAGE',
-    titleA: 'Votre image.', titleB: 'Un pochoir', titleC: 'prêt pour la peau.',
-    description: 'Transformez portraits, dessins et références de tatouage en pochoirs nets et précis, prêts à être vérifiés, ajustés et imprimés par un tatoueur.',
-    primary: 'Créer mon premier pochoir', secondary: 'Voir comment ça marche',
-    note: 'Aucune configuration compliquée. Commencez avec une image.',
-    previewLabel: 'DE LA RÉFÉRENCE AU POCHOIR', original: 'Original', result: 'Aperçu du pochoir',
-    ready: 'PRÊT À AJUSTER', precision: 'La précision avant tout',
-    precisionText: 'Conservez les détails essentiels. Nettoyez les lignes. Préparez un pochoir adapté au travail sur la peau.',
-    howEyebrow: 'UN PARCOURS SIMPLE', howTitle: 'De l’image au pochoir parfait.',
-    howText: 'Un processus clair qui laisse le tatoueur maître de chaque étape.',
-    step1: 'Importez votre image', step1Text: 'Commencez avec un portrait, une illustration ou une référence de tatouage.',
-    step2: 'Configurez votre pochoir', step2Text: 'Choisissez un style de lignes et ajustez le niveau de détail de votre dessin.',
-    step3: 'Ajustez et imprimez', step3Text: 'Vérifiez le résultat, effectuez vos corrections et préparez le fichier à imprimer.',
-    featureEyebrow: 'PENSÉ POUR LE MÉTIER', featureTitle: 'Plus de contrôle. Moins de tâches répétitives.',
-    feature1: 'Fidèle à la référence', feature1Text: 'Un processus conçu pour préserver les formes, les lettrages et les détails importants des visages.',
-    feature2: 'Vos lignes, votre style', feature2Text: 'Explorez les traits fins, les contours marqués et les ombrages maîtrisés.',
-    feature3: 'Fichiers prêts à imprimer', feature3Text: 'Préparez des fichiers haute résolution avec des dimensions d’impression adaptées.',
-    ctaTitle: 'Préparez votre prochain pochoir en toute confiance.',
-    ctaText: 'Apportez votre référence. STENZY vous aide à préparer les tracés.',
-    ctaButton: 'Commencer gratuitement',
-    footer: 'Le studio de pochoirs de tatouage.', footerNote: 'Pensé pour les tatoueurs. Conçu pour les détails.',
-    privacy: 'Confidentialité', terms: 'Conditions',
-  },
-} satisfies Record<Language, Record<string, string>>
+  }
 
 function Brand() {
   return <a className="brand" href="#" aria-label="STENZY home"><span className="brand-symbol"><ScanLine size={19} strokeWidth={2.4} /></span><span>stenzy<span className="brand-period">.</span></span></a>
@@ -92,8 +62,7 @@ function StencilArtwork({ ready }: { ready: string }) {
   )
 }
 
-export default function App({ language }: { language: Language }) {
-  const t = copy[language]
+export default function App()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
 
