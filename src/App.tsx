@@ -62,7 +62,7 @@ function StencilArtwork({ ready }: { ready: string }) {
   )
 }
 
-export default function App()
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
 
