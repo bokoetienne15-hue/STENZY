@@ -253,3 +253,22 @@ main { position: relative; isolation: isolate; }
 .eyebrow{color:#315bff}
 .final-cta .cta-panel{background:radial-gradient(ellipse at 50% -10%,rgba(86,126,255,.38),transparent 58%),linear-gradient(120deg,#101b37,#1a3268 55%,#12234d)}
 @media(max-width:720px){.hero-description{font-size:14px}.hero-visual{box-shadow:0 18px 48px rgba(35,58,120,.07)}}
+
+
+/* STENZY pricing section */
+.pricing-section{padding-top:90px;padding-bottom:100px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.price-card{background:#fff;border:1px solid #e6ebf4;border-radius:20px;padding:28px;box-shadow:0 12px 35px rgba(20,38,80,.045);display:flex;flex-direction:column;min-width:0}
+.price-card-featured{border:1.5px solid #315bff;box-shadow:0 18px 45px rgba(49,91,255,.11);position:relative}
+.price-name{font:800 16px 'Manrope',sans-serif;letter-spacing:-.3px}
+.price-description{color:var(--muted);font-size:12px;line-height:1.7;min-height:42px;margin:9px 0 20px}
+.price-amount{font:800 42px 'Manrope',sans-serif;letter-spacing:-2px;color:var(--ink)}
+.price-amount span{font:600 12px 'DM Sans',sans-serif;letter-spacing:0;color:#7a8596}
+.trial-note{font-size:10px;font-weight:700;color:#315bff;background:#f0f4ff;border-radius:8px;padding:9px 10px;margin:12px 0 8px}
+.price-card ul{list-style:none;padding:0;margin:17px 0 25px;display:grid;gap:13px}
+.price-card li{font-size:12px;color:#526075}
+.price-card li:before{content:'✓';color:#315bff;font-weight:900;margin-right:10px}
+.price-button{width:100%;margin-top:auto}
+.button-dark{background:#111c35;color:#fff}
+.billing-note{font-size:10px;color:#8b95a5;line-height:1.65;margin:13px 0 0}
+@media(max-width:850px){.pricing-grid{grid-template-columns:1fr;max-width:520px}.price-description{min-height:0}.pricing-section{padding-top:70px;padding-bottom:75px}}
