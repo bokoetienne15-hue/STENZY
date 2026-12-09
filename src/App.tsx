@@ -2,16 +2,16 @@ import { ArrowRight, Download, ImagePlus, Layers3, Menu, MoveUpRight, ScanLine, 
 import { useState } from 'react'
 
 const t = {
-    navProduct: 'Product', navHow: 'How it works', navArtists: 'For artists',
+    navProduct: 'Platform', navHow: 'How it works', navArtists: 'For tattoo artists',
     signIn: 'Sign in', getStarted: 'Try it free',
-    eyebrow: 'THE TATTOO STENCIL WORKSPACE',
-    titleA: 'Your image.', titleB: 'A stencil', titleC: 'made for the skin.',
-    description: 'Turn portraits, drawings and tattoo references into clean, precise stencils — ready for an artist to review, refine and print.',
-    primary: 'Create your first stencil', secondary: 'See how it works',
-    note: 'No complicated setup. Start with an image.',
+    eyebrow: 'A MORE THOUGHTFUL TATTOO STENCIL WORKSPACE',
+    titleA: 'Bring your vision.', titleB: 'Perfect every line', titleC: 'with STENZY.' ,
+    description: 'Turn your tattoo references into clean, precise stencil drafts. Refine the details, stay in control, and prepare your artwork for the next step in your studio.',
+    primary: 'Explore STENZY', secondary: 'Discover the workflow',
+    note: 'Your artwork stays yours. Your eye stays in control.',
     previewLabel: 'FROM REFERENCE TO STENCIL', original: 'Original', result: 'Stencil preview',
-    ready: 'READY TO REFINE', precision: 'Made for precision',
-    precisionText: 'Keep the details that matter. Clean up the lines. Prepare a stencil that makes sense on skin.',
+    ready: 'READY TO REFINE', precision: 'Your eye is the final tool',
+    precisionText: 'Technology should support the artist, never replace their judgement. Review every detail before preparing your stencil.',
     howEyebrow: 'A SIMPLE WORKFLOW', howTitle: 'From image to perfect stencil.',
     howText: 'A focused workflow that keeps the artist in control at every step.',
     step1: 'Upload your image', step1Text: 'Start with a portrait, illustration or tattoo reference.',
@@ -21,10 +21,10 @@ const t = {
     feature1: 'Faithful to the reference', feature1Text: 'A workflow designed to preserve important shapes, lettering and facial details.',
     feature2: 'Your lines, your style', feature2Text: 'Explore fine lines, bold contours and controlled shading.',
     feature3: 'Print-ready exports', feature3Text: 'Prepare high-resolution files with practical print dimensions.',
-    ctaTitle: 'Make your next stencil with confidence.',
-    ctaText: 'Bring your reference. STENZY helps you prepare the lines.',
+    ctaTitle: 'Make room for better work.',
+    ctaText: 'Bring your reference and discover a more considered way to prepare your stencil artwork.',
     ctaButton: 'Get started for free',
-    footer: 'The tattoo stencil studio.', footerNote: 'Designed for artists. Built for the details.',
+    footer: 'From Image to Perfect Stencil.', footerNote: 'Designed around the artist’s eye. Built for the details.',
     privacy: 'Privacy', terms: 'Terms',
   }
 
@@ -79,7 +79,7 @@ export default function App() {
           </nav>
           <div className="header-actions">
             <a className="sign-in" href="#sign-in">{t.signIn}</a>
-            <a className="button button-small" href="#studio">{t.getStarted}<ArrowRight size={15} /></a>
+            <a className="button button-small" href="#how-it-works">{t.getStarted}<ArrowRight size={15} /></a>
           </div>
           <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -93,7 +93,7 @@ export default function App() {
           <h1>{t.titleA}<br /><span>{t.titleB}</span> {t.titleC}</h1>
           <p className="hero-description">{t.description}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#studio">{t.primary}<ArrowRight size={17} /></a>
+            <a className="button button-primary" href="#how-it-works">{t.primary}<ArrowRight size={17} /></a>
             <a className="text-link" href="#how-it-works">{t.secondary}<MoveUpRight size={16} /></a>
           </div>
           <div className="hero-note"><ShieldCheck size={16} />{t.note}</div>
@@ -139,7 +139,7 @@ export default function App() {
         <div className="cta-panel">
           <div className="cta-spark"><Sparkles size={22} /></div>
           <h2>{t.ctaTitle}</h2><p>{t.ctaText}</p>
-          <a className="button button-light" href="#studio">{t.ctaButton}<ArrowRight size={17} /></a>
+          <a className="button button-light" href="mailto:hello@stenzy.com?subject=STENZY%20early%20access">{t.ctaButton}<ArrowRight size={17} /></a>
           <div className="cta-decoration cta-decoration-one" /><div className="cta-decoration cta-decoration-two" />
         </div>
       </section>
