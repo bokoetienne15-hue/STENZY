@@ -68,6 +68,7 @@ export default function App() {
 
   return (
     <main>
+      <div className="ambient-backdrop" aria-hidden="true"><span className="ambient-glow ambient-glow-a" /><span className="ambient-glow ambient-glow-b" /><span className="ambient-grid" /></div>
       <header className="site-header">
         <div className="header-inner">
           <Brand />
