@@ -29,37 +29,7 @@ const t = {
   }
 
 function Brand() {
-  return <a className="brand" href="#" aria-label="STENZY home"><span className="brand-symbol"><ScanLine size={19} strokeWidth={2.4} /></span><span>stenzy<span className="brand-period">.</span></span></a>
-}
-
-function StencilArtwork({ ready }: { ready: string }) {
-  return (
-    <div className="artwork-stage" aria-label="Illustrative portrait stencil preview">
-      <div className="artwork-paper">
-        <div className="paper-topline"><span>STENZY / STUDY 024</span><span>01 — 03</span></div>
-        <svg className="portrait-svg" viewBox="0 0 360 390" role="img" aria-label="Stylized line-art portrait">
-          <path d="M91 164 C78 90 127 35 187 36 C259 36 291 94 273 172 L264 232 C252 295 222 337 177 345 C126 339 95 292 88 230 Z" fill="#f0f2f6" />
-          <path d="M90 160 C79 92 118 43 181 35 C244 28 287 75 278 150" fill="none" stroke="#182235" strokeWidth="3.2" strokeLinecap="round"/>
-          <path d="M89 147 C107 97 145 83 181 79 C218 77 249 92 274 126" fill="none" stroke="#182235" strokeWidth="2.1"/>
-          <path d="M103 159 C104 128 128 111 153 111 M160 108 C188 94 222 105 239 124 M247 132 C261 146 265 165 261 181" fill="none" stroke="#182235" strokeWidth="2"/>
-          <path d="M107 165 C95 187 99 217 109 237 C115 259 125 282 141 300 C151 314 164 324 179 329 C197 327 216 312 228 294 C245 269 255 235 258 204" fill="none" stroke="#182235" strokeWidth="2.4" strokeLinecap="round"/>
-          <path d="M113 180 C126 166 145 164 159 174 M196 174 C214 161 237 167 248 181" fill="none" stroke="#182235" strokeWidth="2.5" strokeLinecap="round"/>
-          <path d="M119 187 C131 183 143 185 151 191 M204 190 C216 182 231 184 241 191" fill="none" stroke="#182235" strokeWidth="2.2" strokeLinecap="round"/>
-          <path d="M127 197 L150 198 M211 198 L235 198" stroke="#182235" strokeWidth="3" strokeLinecap="round"/>
-          <path d="M179 187 C174 214 166 234 166 244 C170 252 181 254 192 249" fill="none" stroke="#182235" strokeWidth="2.1" strokeLinecap="round"/>
-          <path d="M151 271 C167 281 194 283 211 268 M158 277 C175 290 195 290 205 280" fill="none" stroke="#182235" strokeWidth="2.4" strokeLinecap="round"/>
-          <path d="M140 302 C151 326 165 341 180 344 C199 338 215 320 224 298" fill="none" stroke="#182235" strokeWidth="2"/>
-          <path d="M78 388 C85 350 111 326 143 316 M216 315 C253 326 275 351 282 388" fill="none" stroke="#182235" strokeWidth="2.5"/>
-          <path d="M99 153 C91 126 101 88 122 68 M256 101 C273 126 279 150 273 171" fill="none" stroke="#182235" strokeWidth="1.3" opacity=".65"/>
-          <path d="M119 213 L133 219 M122 225 L138 231 M224 218 L240 211 M220 231 L235 225 M145 246 L155 250 M207 246 L217 241" stroke="#182235" strokeWidth="1.2" opacity=".65"/>
-          <path d="M157 302 C171 311 193 311 207 299 M169 319 L193 319" fill="none" stroke="#182235" strokeWidth="1.3" opacity=".75"/>
-        </svg>
-        <div className="paper-footer"><span>FINE LINE / PORTRAIT</span><span>STENZY STUDIO</span></div>
-      </div>
-      <div className="floating-chip"><span className="chip-dot" />{ready}</div>
-      <div className="artwork-orbit orbit-one" /><div className="artwork-orbit orbit-two" />
-    </div>
-  )
+  return <a className="brand" href="#" aria-label="STENZY home"><img className="brand-logo" src="/assets/stenzy-logo.png" alt="STENZY — From Image to Perfect Stencil" /></a>
 }
 
 export default function App() {
@@ -100,7 +70,10 @@ export default function App() {
         </div>
         <div className="hero-visual">
           <div className="visual-label">{t.previewLabel}</div>
-          <StencilArtwork ready={t.ready} />
+          <div className="transformation-frame">
+            <img className="transformation-image" src="/assets/stencil-transformation.png" alt="Tattoo reference artwork transformed into a clean black transfer stencil" />
+            <div className="floating-chip"><span className="chip-dot" />{t.ready}</div>
+          </div>
           <div className="visual-caption"><span>{t.original}</span><span className="caption-line" /><span>{t.result}</span></div>
         </div>
       </section>
