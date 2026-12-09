@@ -23,7 +23,7 @@ const t = {
     feature3: 'Print-ready exports', feature3Text: 'Prepare high-resolution files with practical print dimensions.',
     ctaTitle: 'Make room for better work.',
     ctaText: 'Bring your reference and discover a more considered way to prepare your stencil artwork.',
-    ctaButton: 'Get started for free',
+    ctaButton: 'Explore the workflow',
     footer: 'From Image to Perfect Stencil.', footerNote: 'Designed around the artist’s eye. Built for the details.',
     privacy: 'Privacy', terms: 'Terms',
   }
@@ -139,7 +139,7 @@ export default function App() {
         <div className="cta-panel">
           <div className="cta-spark"><Sparkles size={22} /></div>
           <h2>{t.ctaTitle}</h2><p>{t.ctaText}</p>
-          <a className="button button-light" href="mailto:hello@stenzy.com?subject=STENZY%20early%20access">{t.ctaButton}<ArrowRight size={17} /></a>
+          <a className="button button-light" href="#how-it-works">{t.ctaButton}<ArrowRight size={17} /></a>
           <div className="cta-decoration cta-decoration-one" /><div className="cta-decoration cta-decoration-two" />
         </div>
       </section>
