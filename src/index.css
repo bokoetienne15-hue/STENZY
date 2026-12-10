@@ -854,3 +854,21 @@ body{color:#061b31;background:#fff}
 .price-card-featured .price-regular-small{color:#b9c6d8}
 .price-card-featured .price-promo-duration{color:#a9bdff}
 .price-card-featured .price-renewal{color:#e0e7f0}
+
+
+/* Hero image carousel: automatic rotation with manual controls */
+.transformation-frame{position:relative;touch-action:pan-y}
+.transformation-image{display:block;width:100%;max-height:470px;object-fit:contain}
+.gallery-arrow{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(218,228,248,.9);border-radius:50%;background:rgba(255,255,255,.92);color:#071b32;box-shadow:0 5px 18px rgba(10,30,70,.12);cursor:pointer;transform:translateY(-50%);transition:background .2s,color .2s,transform .2s}
+.gallery-arrow:hover{background:#315bff;color:#fff;transform:translateY(-50%) scale(1.06)}
+.gallery-arrow-prev{left:14px}
+.gallery-arrow-next{right:14px}
+.gallery-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#cbd5e1;cursor:pointer;transition:width .2s,background .2s}
+.gallery-dots button.active{width:20px;border-radius:8px;background:#315bff}
+.gallery-dots button:focus-visible,.gallery-arrow:focus-visible{outline:3px solid rgba(49,91,255,.3);outline-offset:3px}
+@media(max-width:720px){
+ .gallery-arrow{width:34px;height:34px}
+ .gallery-arrow-prev{left:8px}
+ .gallery-arrow-next{right:8px}
+}
+@media(prefers-reduced-motion:reduce){.transformation-image,.gallery-arrow,.gallery-dots button{transition:none!important}}
