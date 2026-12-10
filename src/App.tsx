@@ -1,5 +1,7 @@
 import { ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
+const galleryImages = ['/assets/IMG-20261209-WA4973.jpg']
 
 const plans = [
   { name: 'Hobby', fit: 'A PLACE TO START', price: '$14', quota: '30', description: 'A reliable monthly allowance for exploring ideas and building a steady creative rhythm.', features: ['30 stencil generations per month', 'Essential refinement controls', 'High-resolution exports', 'Personal workspace'] },
@@ -11,9 +13,54 @@ function Brand() {
   return <a className="brand" href="#" aria-label="STENZY home"><span className="brand-word">STENZY<span className="brand-dot">.</span></span></a>
 }
 
+
+function AuthPage() {
+  const initialMode = new URLSearchParams(window.location.search).get('mode') === 'login' ? 'login' : 'signup'
+  const [mode, setMode] = useState<'signup' | 'login'>(initialMode)
+  const [notice, setNotice] = useState('')
+  const isSignup = mode === 'signup'
+  const changeMode = (next: 'signup' | 'login') => {
+    setMode(next)
+    setNotice('')
+    window.history.replaceState({}, '', '/auth?mode=' + next)
+  }
+  return (
+    <main className="auth-page">
+      <header className="auth-header"><a className="brand" href="/"><span className="brand-word">STENZY<span className="brand-dot">.</span></span></a><a className="auth-back" href="/">Back to website</a></header>
+      <section className="auth-layout">
+        <div className="auth-intro"><span className="auth-eyebrow">YOUR CREATIVE WORKSPACE</span><h1>{isSignup ? 'Make room for your next idea.' : 'Welcome back.'}</h1><p>{isSignup ? 'Create your STENZY account and turn your references into stencil-ready artwork.' : 'Sign in to return to your STENZY workspace.'}</p><div className="auth-promise"><span>2 FREE STENCIL CREATIONS</span><span>NO CREDIT CARD REQUIRED</span></div></div>
+        <div className="auth-card">
+          <div className="auth-tabs"><button className={isSignup ? 'active' : ''} onClick={() => changeMode('signup')}>Create account</button><button className={!isSignup ? 'active' : ''} onClick={() => changeMode('login')}>Sign in</button></div>
+          <h2>{isSignup ? 'Create your account' : 'Sign in to STENZY'}</h2><p className="auth-subtitle">{isSignup ? 'Start with two free stencil creations.' : 'Enter your details to continue.'}</p>
+          <button className="google-auth" type="button" onClick={() => setNotice('Google sign-in will be available once Firebase Authentication is connected.')}>Continue with Google</button>
+          <div className="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+          <form onSubmit={(event) => { event.preventDefault(); setNotice('Your form is ready. Real account creation and sign-in will activate once Firebase Authentication is connected.') }}>
+            {isSignup && <label>Full name<input type="text" name="name" placeholder="Your name" autoComplete="name" required /></label>}
+            <label>Email address<input type="email" name="email" placeholder="you@example.com" autoComplete="email" required /></label>
+            <label>Password<input type="password" name="password" placeholder="At least 8 characters" autoComplete={isSignup ? 'new-password' : 'current-password'} minLength={8} required /></label>
+            <button className="button button-primary auth-submit" type="submit">{isSignup ? 'Create account' : 'Sign in'} <ArrowRight size={16} /></button>
+          </form>
+          {notice && <p className="auth-notice" role="status">{notice}</p>}
+          <p className="auth-switch">{isSignup ? 'Already have an account?' : 'New to STENZY?'} <button onClick={() => changeMode(isSignup ? 'login' : 'signup')}>{isSignup ? 'Sign in' : 'Create account'}</button></p>
+          <p className="auth-legal">By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeImage, setActiveImage] = useState(0)
   const closeMenu = () => setMenuOpen(false)
+  useEffect(() => {
+    if (galleryImages.length < 2) return
+    const interval = window.setInterval(() => setActiveImage((current) => (current + 1) % galleryImages.length), 3000)
+    return () => window.clearInterval(interval)
+  }, [])
+  if (window.location.pathname === '/auth') return <AuthPage />
+  const authSignup = '/auth?mode=signup'
+  const authLogin = '/auth?mode=login'
 
   return (
     <main>
@@ -24,10 +71,12 @@ export default function App() {
             <a href="#product" onClick={closeMenu}>Product</a>
             <a href="#studio" onClick={closeMenu}>For artists</a>
             <a href="#pricing" onClick={closeMenu}>Pricing</a>
+            <a className="mobile-nav-signin" href={authLogin} onClick={closeMenu}>Sign in</a>
+            <a className="mobile-nav-try" href={authSignup} onClick={closeMenu}>Try for free <ArrowRight size={15} /></a>
           </nav>
           <div className="header-actions">
-            <a className="sign-in" href="#pricing">Sign in</a>
-            <a className="button button-small" href="#pricing">Try for free <ArrowRight size={15} /></a>
+            <a className="sign-in" href={authLogin}>Sign in</a>
+            <a className="button button-small" href={authSignup}>Try for free <ArrowRight size={15} /></a>
           </div>
           <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -41,7 +90,7 @@ export default function App() {
           <h1>Your reference.<br /><span>A stencil, ready for skin.</span></h1>
           <p className="hero-description">Turn portraits, drawings and tattoo references into clean stencil artwork. Shape the linework, keep the details that matter and prepare your next idea for the studio.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#pricing">Try for free <ArrowRight size={17} /></a>
+            <a className="button button-primary" href={authSignup}>Try for free <ArrowRight size={17} /></a>
             <a className="text-link" href="#pricing">Explore plans <MoveUpRight size={16} /></a>
           </div>
           <div className="hero-note"><ShieldCheck size={16} /> Made to support the artist’s eye — never replace it.</div>
@@ -50,7 +99,8 @@ export default function App() {
         <div className="hero-visual">
           <div className="visual-index"><span>01 / THE TRANSFORMATION</span><span>STENZY WORKSPACE</span></div>
           <div className="transformation-frame">
-            <img className="transformation-image" src="/assets/IMG-20261209-WA4973.jpg" alt="Tattoo reference artwork and clean black stencil result" />
+            <img className="transformation-image" src={galleryImages[activeImage]} alt="Tattoo reference artwork and clean black stencil result" />
+            {galleryImages.length > 1 && <div className="gallery-dots" aria-label="Image gallery">{galleryImages.map((image, index) => <span key={image} className={index === activeImage ? "active" : ""} />)}</div>}
             <div className="image-corner-note"><span className="corner-dot" /> STENCIL STUDY / 001</div>
           </div>
           <div className="visual-caption"><span>FROM REFERENCE</span><span className="caption-line" /><span>TO STENCIL</span></div>
@@ -139,7 +189,7 @@ export default function App() {
           <div className="cta-kicker">YOUR NEXT IDEA STARTS HERE</div>
           <h2>Give every reference<br />a better starting point.</h2>
           <p>Explore a more considered way to prepare tattoo stencil artwork.</p>
-          <a className="button button-light" href="#pricing">Try for free <ArrowRight size={17} /></a>
+          <a className="button button-light" href={authSignup}>Try for free <ArrowRight size={17} /></a>
           <span className="cta-serial">STENZY / FROM IMAGE TO PERFECT STENCIL</span>
         </div>
       </section>
@@ -148,7 +198,7 @@ export default function App() {
         <div className="section-shell footer-main">
           <div className="footer-brand-block"><Brand /><p>From Image to Perfect Stencil.</p><span>A considered workspace for tattoo artists who care about every line.</span></div>
           <div className="footer-links"><span className="footer-label">EXPLORE</span><a href="#product">Product</a><a href="#studio">For artists</a><a href="#pricing">Pricing</a></div>
-          <div className="footer-links"><span className="footer-label">STENZY</span><a href="#pricing">Try for free</a><a href="#pricing">Sign in</a></div>
+          <div className="footer-links"><span className="footer-label">STENZY</span><a href={authSignup}>Try for free</a><a href={authLogin}>Sign in</a></div>
         </div>
         <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} STENZY. All rights reserved.</span><span>Made for the craft. Guided by the artist.</span></div>
       </footer>
