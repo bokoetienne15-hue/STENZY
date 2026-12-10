@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ScanLine, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import { ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { useState } from 'react'
 
 const plans = [
@@ -117,7 +117,7 @@ export default function App() {
             <p>Start with two free stencil creations. When you need more, choose the monthly capacity that fits your practice.</p>
           </div>
           <div className="pricing-grid">
-            {plans.map((plan, index) => (
+            {plans.map((plan) => (
               <article className={plan.featured ? 'price-card price-card-featured' : 'price-card'} key={plan.name}>
                 {plan.featured && <div className="popular-ribbon">MOST POPULAR</div>}
                 <div className="plan-topline"><span className="price-name">{plan.name}</span><span className="plan-fit">{plan.fit}</span></div>
