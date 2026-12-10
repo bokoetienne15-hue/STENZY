@@ -841,3 +841,16 @@ body{color:#061b31;background:#fff}
  .auth-intro{display:none!important}
  .auth-card{width:100%;max-width:440px;margin:0 auto;padding:25px 21px}
 }
+
+
+/* Clear introductory pricing and renewal terms */
+.price-pricing{margin:22px 0 0}
+.price-promo-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+.price-amount{font:750 46px/1 'Manrope',sans-serif;letter-spacing:-2.5px;color:#071b32}
+.price-regular-small{font:600 13px 'DM Sans',sans-serif;color:#8794a8}
+.price-promo-duration{display:block;margin-top:9px;font-size:10px;font-weight:800;letter-spacing:.35px;color:#315bff}
+.price-renewal{display:block;margin-top:5px;font-size:11px;font-weight:700;color:#52647d}
+.price-card-featured .price-amount{color:#fff}
+.price-card-featured .price-regular-small{color:#b9c6d8}
+.price-card-featured .price-promo-duration{color:#a9bdff}
+.price-card-featured .price-renewal{color:#e0e7f0}
