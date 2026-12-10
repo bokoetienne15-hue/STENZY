@@ -281,3 +281,54 @@ main { position: relative; isolation: isolate; }
 .transformation-image{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px}
 .transformation-frame .floating-chip{right:-22px;bottom:22px}
 @media(max-width:720px){.brand-logo{width:145px;max-height:38px}.footer-inner .brand-logo{width:145px}.transformation-frame{width:88%;padding:7px}.transformation-frame .floating-chip{right:-12px;bottom:12px}}
+
+
+/* Premium pricing and free-start experience */
+.free-stencils-note{display:flex;align-items:center;gap:12px;max-width:440px;margin-top:22px;padding:14px 16px;border:1px solid #dce5ff;border-radius:14px;background:linear-gradient(110deg,rgba(241,245,255,.96),rgba(255,255,255,.92));color:#52617b;font-size:12px;line-height:1.55;box-shadow:0 10px 28px rgba(49,91,255,.07)}
+.free-stencils-note svg{flex:0 0 auto;color:#315bff}
+.free-stencils-note strong{color:#14234c}
+.pricing-section{position:relative}
+.pricing-heading{max-width:680px;margin-left:auto;margin-right:auto;text-align:center}
+.pricing-heading .eyebrow{justify-content:center}
+.pricing-heading h2{letter-spacing:-2px}
+.pricing-grid{gap:20px;align-items:stretch}
+.price-card{position:relative;isolation:isolate;overflow:hidden;padding:30px 28px 26px;border:1px solid #e3e9f4;border-radius:23px;background:linear-gradient(155deg,#fff 0%,#fbfcff 100%);box-shadow:0 18px 48px rgba(16,32,72,.065),inset 0 1px 0 #fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.price-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#d8e2ff,transparent);z-index:-1}
+.price-card:hover{transform:translateY(-6px);border-color:#cbd8ff;box-shadow:0 26px 60px rgba(25,48,105,.11)}
+.price-card-featured{border:1.5px solid #4168ff;background:radial-gradient(ellipse at 50% 0%,rgba(76,112,255,.10),transparent 48%),linear-gradient(155deg,#fff 0%,#f8faff 100%);box-shadow:0 24px 65px rgba(49,91,255,.15),inset 0 1px 0 #fff;transform:translateY(-9px)}
+.price-card-featured:before{height:4px;background:linear-gradient(90deg,#315bff,#8aa5ff,#315bff)}
+.price-card-featured:hover{transform:translateY(-14px)}
+.plan-topline{display:flex;flex-direction:column;gap:8px}
+.price-name{font-size:19px;letter-spacing:-.6px}
+.plan-fit{font-size:9px;font-weight:800;letter-spacing:1.25px;color:#8793a8}
+.price-description{min-height:58px;margin:13px 0 20px;font-size:12px;line-height:1.75;color:#68758a}
+.price-amount{font-size:45px;letter-spacing:-2.5px;line-height:1}
+.price-amount span{margin-left:5px;font-size:12px}
+.stencil-quota{display:flex;align-items:center;gap:12px;margin:20px 0 4px;padding:14px 15px;border:1px solid #e5ebf7;border-radius:14px;background:linear-gradient(110deg,#f7f9ff,#fff)}
+.stencil-quota strong{font:800 29px 'Manrope',sans-serif;letter-spacing:-1.3px;color:#244be0}
+.stencil-quota span{font-size:10px;line-height:1.35;font-weight:700;letter-spacing:.2px;color:#6d7890}
+.price-card ul{gap:14px;margin:22px 0 27px}
+.price-card li{font-size:11px;line-height:1.5;color:#536177}
+.price-card li:before{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:9px;border-radius:50%;background:#edf2ff;color:#315bff;font-size:10px}
+.price-card-featured .stencil-quota{border-color:#dbe4ff;background:linear-gradient(110deg,#edf2ff,#fff)}
+.popular-ribbon{position:absolute;top:17px;right:17px;padding:7px 9px;border-radius:7px;background:#315bff;color:#fff;font-size:8px;font-weight:900;letter-spacing:1px;box-shadow:0 6px 15px rgba(49,91,255,.2)}
+.button-outline{border:1px solid #dce4f2;background:#fff;color:#18284b}
+.button-outline:hover{border-color:#315bff;color:#315bff;box-shadow:0 8px 22px rgba(49,91,255,.09)}
+.price-button{min-height:49px;border-radius:11px;font-size:12px}
+.billing-note{display:none}
+.pricing-footnote{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 0 0;color:#778398;font-size:11px;text-align:center}
+.pricing-footnote svg{color:#2aaf79;flex:0 0 auto}
+@media(max-width:850px){
+ .pricing-grid{gap:15px}
+ .price-card-featured{transform:none}
+ .price-card-featured:hover{transform:translateY(-6px)}
+}
+@media(max-width:720px){
+ .free-stencils-note{font-size:11px;margin-top:18px}
+ .pricing-heading{text-align:left}
+ .pricing-heading .eyebrow{justify-content:flex-start}
+ .price-card{padding:25px 23px 23px}
+ .price-description{min-height:0}
+ .popular-ribbon{top:14px;right:14px}
+ .pricing-footnote{align-items:flex-start;line-height:1.6;text-align:left}
+}
