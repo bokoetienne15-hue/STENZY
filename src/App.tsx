@@ -73,7 +73,6 @@ export default function App() {
           <div className="visual-label">{t.previewLabel}</div>
           <div className="transformation-frame">
             <img className="transformation-image" src="/assets/IMG-20261209-WA4973.jpg" alt="Tattoo reference artwork transformed into a clean black transfer stencil" />
-            <div className="floating-chip"><span className="chip-dot" />{t.ready}</div>
           </div>
           <div className="visual-caption"><span>{t.original}</span><span className="caption-line" /><span>{t.result}</span></div>
         </div>
@@ -116,30 +115,33 @@ export default function App() {
           <p>Start with 2 free stencil creations. When you’re ready, choose the monthly capacity that fits your work.</p>
         </div>
         <div className="pricing-grid">
-          <article className="price-card">
+          <article className="price-card plan-hobby">
             <div className="plan-topline"><span className="price-name">Hobby</span><span className="plan-fit">FOR INDEPENDENT ARTISTS</span></div>
-            <p className="price-description">A focused toolkit for getting started and creating consistently.</p>
-            <div className="price-amount">$14<span>/ month</span></div>
-            <div className="stencil-quota"><strong>30</strong><span>stencils<br/>per month</span></div>
-            <ul><li>30 AI stencil generations every month</li><li>Core stencil refinement tools</li><li>High-resolution downloads</li><li>Personal creative workflow</li></ul>
-            <a className="button button-outline price-button" href="#sign-up">Choose Hobby <ArrowRight size={16}/></a>
+            <p className="price-description">A reliable starting point for artists building their stencil workflow.</p>
+            <div className="price-amount">$14<span> / month</span></div>
+            <div className="stencil-quota"><strong>30</strong><span>stencils included<br/>every month</span></div>
+            <div className="plan-rule"></div>
+            <ul><li>30 stencil generations per month</li><li>Essential refinement controls</li><li>High-resolution exports</li><li>Personal workspace</li></ul>
+            <a className="button price-button" href="#sign-up">Choose Hobby <ArrowRight size={16}/></a>
           </article>
-          <article className="price-card price-card-featured">
-            <div className="popular-ribbon">MOST POPULAR</div>
-            <div className="plan-topline"><span className="price-name">Pro</span><span className="plan-fit">FOR WORKING ARTISTS</span></div>
-            <p className="price-description">More creative capacity and control for a busy tattoo practice.</p>
-            <div className="price-amount">$29<span>/ month</span></div>
-            <div className="stencil-quota"><strong>120</strong><span>stencils<br/>per month</span></div>
-            <ul><li>120 AI stencil generations every month</li><li>Everything in Hobby</li><li>Advanced stencil controls</li><li>Priority processing</li></ul>
-            <a className="button button-primary price-button" href="#sign-up">Choose Pro <ArrowRight size={16}/></a>
+          <article className="price-card price-card-featured plan-pro">
+            <div className="popular-ribbon">ARTIST FAVORITE</div>
+            <div className="plan-topline"><span className="price-name">Pro</span><span className="plan-fit">FOR PROFESSIONAL ARTISTS</span></div>
+            <p className="price-description">More room to create, refine and deliver for your clients.</p>
+            <div className="price-amount">$29<span> / month</span></div>
+            <div className="stencil-quota"><strong>120</strong><span>stencils included<br/>every month</span></div>
+            <div className="plan-rule"></div>
+            <ul><li>120 stencil generations per month</li><li>Advanced refinement controls</li><li>High-resolution exports</li><li>Priority generation queue</li></ul>
+            <a className="button price-button" href="#sign-up">Choose Pro <ArrowRight size={16}/></a>
           </article>
-          <article className="price-card">
-            <div className="plan-topline"><span className="price-name">Studio</span><span className="plan-fit">FOR BUSY STUDIOS</span></div>
-            <p className="price-description">High-volume capacity for studios with demanding workflows.</p>
-            <div className="price-amount">$69<span>/ month</span></div>
-            <div className="stencil-quota"><strong>300</strong><span>stencils<br/>per month</span></div>
-            <ul><li>300 AI stencil generations every month</li><li>Everything in Pro</li><li>Studio workflow tools</li><li>Highest monthly capacity</li></ul>
-            <a className="button button-dark price-button" href="#sign-up">Choose Studio <ArrowRight size={16}/></a>
+          <article className="price-card plan-studio">
+            <div className="plan-topline"><span className="price-name">Studio</span><span className="plan-fit">FOR HIGH-VOLUME STUDIOS</span></div>
+            <p className="price-description">Generous monthly capacity for demanding studio schedules.</p>
+            <div className="price-amount">$69<span> / month</span></div>
+            <div className="stencil-quota"><strong>300</strong><span>stencils included<br/>every month</span></div>
+            <div className="plan-rule"></div>
+            <ul><li>300 stencil generations per month</li><li>All advanced refinement controls</li><li>High-resolution exports</li><li>Studio-ready workflow tools</li></ul>
+            <a className="button price-button" href="#sign-up">Choose Studio <ArrowRight size={16}/></a>
           </article>
         </div>
         <p className="pricing-footnote"><ShieldCheck size={15}/> 2 free creations to try STENZY. No credit card and no 7-day trial.</p>
