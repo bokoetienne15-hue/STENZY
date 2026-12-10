@@ -2,29 +2,29 @@ import { ArrowRight, Download, ImagePlus, Layers3, Menu, MoveUpRight, ScanLine, 
 import { useState } from 'react'
 
 const t = {
-    navProduct: 'Product', navHow: 'How it works', navArtists: 'For artists',
-    signIn: 'Sign in', getStarted: 'Get 2 free stencils',
+    navProduct: 'The workspace', navHow: 'How it works', navArtists: 'For artists',
+    signIn: 'Sign in', getStarted: 'Try 2 free stencils',
     
-    titleA: 'Turn any image', titleB: 'into a tattoo stencil.', titleC: '' ,
-    description: 'Prepare clean, precise stencil artwork from portraits, drawings and tattoo references. Keep control of the details before taking your design to the skin.' ,
-    primary: 'Create 2 free stencils', secondary: 'See pricing',
-    note: 'Your artwork stays yours. Your eye stays in control.',
-    previewLabel: 'REFERENCE  /  STENCIL RESULT', original: 'Original', result: 'Stencil preview',
-    ready: 'READY TO REFINE', precision: 'Your eye is the final tool',
-    precisionText: 'Technology should support the artist, never replace their judgement. Review every detail before preparing your stencil.',
-    howEyebrow: 'THREE SIMPLE STEPS', howTitle: 'From your reference to the transfer.',
-    howText: 'A straightforward process designed around the way tattoo artists prepare their work.',
-    step1: 'Upload your image', step1Text: 'Start with a portrait, illustration or tattoo reference.',
-    step2: 'Shape your stencil', step2Text: 'Choose a line style and tune the level of detail for your design.',
-    step3: 'Refine and print', step3Text: 'Review the result, make adjustments and prepare your print file.',
-    featureEyebrow: 'MADE FOR THE STUDIO', featureTitle: 'The details matter.',
-    feature1: 'Faithful to the reference', feature1Text: 'A workflow designed to preserve important shapes, lettering and facial details.',
-    feature2: 'Your lines, your style', feature2Text: 'Explore fine lines, bold contours and controlled shading.',
-    feature3: 'Print-ready exports', feature3Text: 'Prepare high-resolution files with practical print dimensions.',
-    ctaTitle: 'Make room for better work.',
-    ctaText: 'Start with 2 free stencil creations, then choose a plan when you need more monthly capacity.',
-    ctaButton: 'Explore the workflow',
-    footer: 'From Image to Perfect Stencil.', footerNote: 'A focused stencil workspace for professional tattoo artists.',
+    titleA: 'Your reference.', titleB: 'A stencil, ready for skin.', titleC: '' ,
+    description: 'Turn portraits, drawings and tattoo references into clean stencil artwork. Choose your line style, refine the details and prepare your design for transfer.' ,
+    primary: 'Create your first stencil', secondary: 'Explore plans',
+    note: 'Made to support the artist’s eye — never replace it.',
+    previewLabel: 'FROM REFERENCE TO STENCIL', original: 'Your reference', result: 'Stencil direction',
+    ready: 'READY TO REFINE', precision: 'The artist stays in control.',
+    precisionText: 'Keep the shapes, lettering and defining details that matter. Review the result and make the final call before preparing your transfer.' ,
+    howEyebrow: 'A CLEAR, THREE-STEP WORKFLOW', howTitle: 'From image to stencil. Without the busywork.',
+    howText: 'A focused workflow for turning a visual idea into artwork you can inspect, refine and prepare for the studio.' ,
+    step1: 'Add your reference', step1Text: 'Bring in a portrait, drawing or tattoo concept. Your image sets the direction.' ,
+    step2: 'Define the lines', step2Text: 'Choose a stencil direction and adjust how much detail your design should keep.' ,
+    step3: 'Review and prepare', step3Text: 'Check the important details, make your final refinements and prepare the artwork for transfer.' ,
+    featureEyebrow: 'DESIGNED AROUND THE ARTIST', featureTitle: 'Precision is in the details.',
+    feature1: 'Keep what makes it yours', feature1Text: 'Preserve the defining shapes, lettering and facial features that give a reference its character.' ,
+    feature2: 'Choose the line language', feature2Text: 'Move toward fine linework, stronger contours or controlled areas of shading.' ,
+    feature3: 'Prepare for the transfer', feature3Text: 'Shape your artwork for a clear studio workflow, with export quality and print dimensions in mind.' ,
+    ctaTitle: 'Give every reference a better starting point.',
+    ctaText: 'Try two stencil creations first. When your workload grows, choose the monthly capacity that fits your practice.' ,
+    ctaButton: 'See how it works',
+    footer: 'From Image to Perfect Stencil.', footerNote: 'A considered workspace for tattoo artists who care about every line.' ,
     privacy: 'Privacy', terms: 'Terms',
   }
 
@@ -110,14 +110,14 @@ export default function App() {
 
       <section className="section-shell pricing-section" id="pricing">
         <div className="section-heading pricing-heading">
-          <div className="eyebrow">CLEAR PLANS. MORE CREATIVE FREEDOM.</div>
-          <h2>Choose your stencil capacity.</h2>
-          <p>Start with 2 free stencil creations. When you’re ready, choose the monthly capacity that fits your work.</p>
+          <div className="eyebrow">SIMPLE MONTHLY CAPACITY</div>
+          <h2>Room to create, at your pace.</h2>
+          <p>Begin with two free creations. Then choose a monthly allowance that matches the way you work.</p>
         </div>
         <div className="pricing-grid">
           <article className="price-card plan-hobby">
-            <div className="plan-topline"><span className="price-name">Hobby</span><span className="plan-fit">FOR INDEPENDENT ARTISTS</span></div>
-            <p className="price-description">A reliable starting point for artists building their stencil workflow.</p>
+            <div className="plan-topline"><span className="price-name">Hobby</span><span className="plan-fit">A PLACE TO START</span></div>
+            <p className="price-description">For artists who want a dependable place to start and room to develop their workflow.</p>
             <div className="price-amount">$14<span> / month</span></div>
             <div className="stencil-quota"><strong>30</strong><span>stencils included<br/>every month</span></div>
             <div className="plan-rule"></div>
@@ -126,8 +126,8 @@ export default function App() {
           </article>
           <article className="price-card price-card-featured plan-pro">
             <div className="popular-ribbon">ARTIST FAVORITE</div>
-            <div className="plan-topline"><span className="price-name">Pro</span><span className="plan-fit">FOR PROFESSIONAL ARTISTS</span></div>
-            <p className="price-description">More room to create, refine and deliver for your clients.</p>
+            <div className="plan-topline"><span className="price-name">Pro</span><span className="plan-fit">FOR REGULAR WORK</span></div>
+            <p className="price-description">For working artists who prepare references and designs throughout the week.</p>
             <div className="price-amount">$29<span> / month</span></div>
             <div className="stencil-quota"><strong>120</strong><span>stencils included<br/>every month</span></div>
             <div className="plan-rule"></div>
@@ -135,8 +135,8 @@ export default function App() {
             <a className="button price-button" href="#sign-up">Choose Pro <ArrowRight size={16}/></a>
           </article>
           <article className="price-card plan-studio">
-            <div className="plan-topline"><span className="price-name">Studio</span><span className="plan-fit">FOR HIGH-VOLUME STUDIOS</span></div>
-            <p className="price-description">Generous monthly capacity for demanding studio schedules.</p>
+            <div className="plan-topline"><span className="price-name">Studio</span><span className="plan-fit">FOR BUSY STUDIOS</span></div>
+            <p className="price-description">For busy studios that need more room for a steady flow of designs.</p>
             <div className="price-amount">$69<span> / month</span></div>
             <div className="stencil-quota"><strong>300</strong><span>stencils included<br/>every month</span></div>
             <div className="plan-rule"></div>
@@ -144,7 +144,7 @@ export default function App() {
             <a className="button price-button" href="#sign-up">Choose Studio <ArrowRight size={16}/></a>
           </article>
         </div>
-        <p className="pricing-footnote"><ShieldCheck size={15}/> 2 free creations to try STENZY. No credit card and no 7-day trial.</p>
+        <p className="pricing-footnote"><ShieldCheck size={15}/> Try 2 stencil creations first. No credit card required.</p>
       </section>
 
       <section className="section-shell final-cta">
