@@ -2,22 +2,22 @@ import { ArrowRight, Download, ImagePlus, Layers3, Menu, MoveUpRight, ScanLine, 
 import { useState } from 'react'
 
 const t = {
-    navProduct: 'Platform', navHow: 'How it works', navArtists: 'For artists',
+    navProduct: 'Product', navHow: 'How it works', navArtists: 'For artists',
     signIn: 'Sign in', getStarted: 'Get 2 free stencils',
-    eyebrow: 'A MORE THOUGHTFUL TATTOO STENCIL WORKSPACE',
-    titleA: 'A stencil', titleB: 'made for the skin.', titleC: '' ,
-    description: 'From Image to Perfect Stencil. Turn portraits, drawings and tattoo references into precise stencil drafts, then refine every detail before you print.' ,
+    
+    titleA: 'Turn any image', titleB: 'into a tattoo stencil.', titleC: '' ,
+    description: 'Prepare clean, precise stencil artwork from portraits, drawings and tattoo references. Keep control of the details before taking your design to the skin.' ,
     primary: 'Create 2 free stencils', secondary: 'See pricing',
     note: 'Your artwork stays yours. Your eye stays in control.',
-    previewLabel: 'FROM REFERENCE TO STENCIL', original: 'Original', result: 'Stencil preview',
+    previewLabel: 'REFERENCE  /  STENCIL RESULT', original: 'Original', result: 'Stencil preview',
     ready: 'READY TO REFINE', precision: 'Your eye is the final tool',
     precisionText: 'Technology should support the artist, never replace their judgement. Review every detail before preparing your stencil.',
-    howEyebrow: 'A SIMPLE WORKFLOW', howTitle: 'From image to perfect stencil.',
-    howText: 'A focused workflow that keeps the artist in control at every step.',
+    howEyebrow: 'THREE SIMPLE STEPS', howTitle: 'From your reference to the transfer.',
+    howText: 'A straightforward process designed around the way tattoo artists prepare their work.',
     step1: 'Upload your image', step1Text: 'Start with a portrait, illustration or tattoo reference.',
     step2: 'Shape your stencil', step2Text: 'Choose a line style and tune the level of detail for your design.',
     step3: 'Refine and print', step3Text: 'Review the result, make adjustments and prepare your print file.',
-    featureEyebrow: 'BUILT FOR THE CRAFT', featureTitle: 'More control. Less busywork.',
+    featureEyebrow: 'MADE FOR THE STUDIO', featureTitle: 'The details matter.',
     feature1: 'Faithful to the reference', feature1Text: 'A workflow designed to preserve important shapes, lettering and facial details.',
     feature2: 'Your lines, your style', feature2Text: 'Explore fine lines, bold contours and controlled shading.',
     feature3: 'Print-ready exports', feature3Text: 'Prepare high-resolution files with practical print dimensions.',
@@ -59,7 +59,7 @@ export default function App() {
 
       <section className="hero section-shell" id="product">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-mark"><Sparkles size={13} /></span>{t.eyebrow}</div>
+          
           <h1>{t.titleA}<br /><span>{t.titleB}</span> {t.titleC}</h1>
           <p className="hero-description">{t.description}</p>
           <div className="hero-actions">
