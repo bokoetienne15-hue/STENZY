@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react'
 const galleryImages = ['/assets/IMG-20261209-WA4973.jpg']
 
 const plans = [
-  { name: 'Hobby', fit: 'A PLACE TO START', price: '$14', quota: '30', description: 'A reliable monthly allowance for exploring ideas and building a steady creative rhythm.', features: ['30 stencil generations per month', 'Essential refinement controls', 'High-resolution exports', 'Personal workspace'] },
-  { name: 'Pro', fit: 'FOR REGULAR WORK', price: '$29', quota: '120', description: 'More room for working artists who prepare references throughout the week.', features: ['120 stencil generations per month', 'Advanced refinement controls', 'High-resolution exports', 'Priority generation queue'], featured: true },
-  { name: 'Studio', fit: 'FOR BUSY STUDIOS', price: '$69', quota: '300', description: 'A larger monthly capacity for studios handling a consistent flow of designs.', features: ['300 stencil generations per month', 'All advanced refinement controls', 'High-resolution exports', 'Studio-ready workflow tools'] },
+  { name: 'Hobby', fit: 'A PLACE TO START', launchPrice: '$7', regularPrice: '$14', promotion: 'First month only', renewal: 'Then $14 / month', quota: '30', description: 'A reliable monthly allowance for exploring ideas and building a steady creative rhythm.', features: ['30 stencil generations per month', 'Essential refinement controls', 'High-resolution exports', 'Personal workspace'] },
+  { name: 'Pro', fit: 'FOR REGULAR WORK', launchPrice: '$14.50', regularPrice: '$29', promotion: 'First month only', renewal: 'Then $29 / month', quota: '120', description: 'More room for working artists who prepare references throughout the week.', features: ['120 stencil generations per month', 'Advanced refinement controls', 'High-resolution exports', 'Priority generation queue'], featured: true },
+  { name: 'Studio', fit: 'FOR BUSY STUDIOS', launchPrice: '$40', regularPrice: '$69', promotion: 'First 2 months', renewal: 'Then $69 / month', quota: '300', description: 'A larger monthly capacity for studios handling a consistent flow of designs.', features: ['300 stencil generations per month', 'All advanced refinement controls', 'High-resolution exports', 'Studio-ready workflow tools'] },
 ]
 
 function Brand() {
@@ -172,11 +172,11 @@ export default function App() {
                 {plan.featured && <div className="popular-ribbon">MOST POPULAR</div>}
                 <div className="plan-topline"><span className="price-name">{plan.name}</span><span className="plan-fit">{plan.fit}</span></div>
                 <p className="price-description">{plan.description}</p>
-                <div className="price-amount">{plan.price}<span> / month</span></div>
+                <div className="price-pricing"><div className="price-promo-line"><span className="price-amount">{plan.launchPrice}</span><span className="price-regular-small">{plan.regularPrice} / month</span></div><span className="price-promo-duration">{plan.promotion} · introductory price</span><span className="price-renewal">{plan.renewal}</span></div>
                 <div className="quota-panel"><div><strong>{plan.quota}</strong><span>stencils / month</span></div><span className="quota-caption">MONTHLY<br />GENERATIONS</span></div>
                 <ul>{plan.features.map((feature) => <li key={feature}><Check size={15} />{feature}</li>)}</ul>
                 <a className="button price-button" href="#pricing">Choose {plan.name} <ArrowRight size={16} /></a>
-                <span className="plan-footnote">Monthly plan · Cancel anytime</span>
+                <span className="plan-footnote">Introductory offer · Renews at the price shown</span>
               </article>
             ))}
           </div>
