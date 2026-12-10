@@ -1,35 +1,14 @@
-import { ArrowRight, Download, ImagePlus, Layers3, Menu, MoveUpRight, ScanLine, ShieldCheck, Sparkles, WandSparkles, X } from 'lucide-react'
+import { ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ScanLine, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { useState } from 'react'
 
-const t = {
-    navProduct: 'The workspace', navHow: 'How it works', navArtists: 'For artists',
-    signIn: 'Sign in', getStarted: 'Try 2 free stencils',
-    
-    titleA: 'Your reference.', titleB: 'A stencil, ready for skin.', titleC: '' ,
-    description: 'Turn portraits, drawings and tattoo references into clean stencil artwork. Choose your line style, refine the details and prepare your design for transfer.' ,
-    primary: 'Create your first stencil', secondary: 'Explore plans',
-    note: 'Made to support the artist’s eye — never replace it.',
-    previewLabel: 'FROM REFERENCE TO STENCIL', original: 'Your reference', result: 'Stencil direction',
-    ready: 'READY TO REFINE', precision: 'The artist stays in control.',
-    precisionText: 'Keep the shapes, lettering and defining details that matter. Review the result and make the final call before preparing your transfer.' ,
-    howEyebrow: 'A CLEAR, THREE-STEP WORKFLOW', howTitle: 'From image to stencil. Without the busywork.',
-    howText: 'A focused workflow for turning a visual idea into artwork you can inspect, refine and prepare for the studio.' ,
-    step1: 'Add your reference', step1Text: 'Bring in a portrait, drawing or tattoo concept. Your image sets the direction.' ,
-    step2: 'Define the lines', step2Text: 'Choose a stencil direction and adjust how much detail your design should keep.' ,
-    step3: 'Review and prepare', step3Text: 'Check the important details, make your final refinements and prepare the artwork for transfer.' ,
-    featureEyebrow: 'DESIGNED AROUND THE ARTIST', featureTitle: 'Precision is in the details.',
-    feature1: 'Keep what makes it yours', feature1Text: 'Preserve the defining shapes, lettering and facial features that give a reference its character.' ,
-    feature2: 'Choose the line language', feature2Text: 'Move toward fine linework, stronger contours or controlled areas of shading.' ,
-    feature3: 'Prepare for the transfer', feature3Text: 'Shape your artwork for a clear studio workflow, with export quality and print dimensions in mind.' ,
-    ctaTitle: 'Give every reference a better starting point.',
-    ctaText: 'Try two stencil creations first. When your workload grows, choose the monthly capacity that fits your practice.' ,
-    ctaButton: 'See how it works',
-    footer: 'From Image to Perfect Stencil.', footerNote: 'A considered workspace for tattoo artists who care about every line.' ,
-    privacy: 'Privacy', terms: 'Terms',
-  }
+const plans = [
+  { name: 'Hobby', fit: 'A PLACE TO START', price: '$14', quota: '30', description: 'A reliable monthly allowance for exploring ideas and building a steady creative rhythm.', features: ['30 stencil generations per month', 'Essential refinement controls', 'High-resolution exports', 'Personal workspace'] },
+  { name: 'Pro', fit: 'FOR REGULAR WORK', price: '$29', quota: '120', description: 'More room for working artists who prepare references throughout the week.', features: ['120 stencil generations per month', 'Advanced refinement controls', 'High-resolution exports', 'Priority generation queue'], featured: true },
+  { name: 'Studio', fit: 'FOR BUSY STUDIOS', price: '$69', quota: '300', description: 'A larger monthly capacity for studios handling a consistent flow of designs.', features: ['300 stencil generations per month', 'All advanced refinement controls', 'High-resolution exports', 'Studio-ready workflow tools'] },
+]
 
 function Brand() {
-  return <a className="brand" href="#" aria-label="STENZY home"><img className="brand-logo" src="/assets/stenzy-logo.png" alt="STENZY — From Image to Perfect Stencil" /></a>
+  return <a className="brand" href="#" aria-label="STENZY home"><span className="brand-word">STENZY<span className="brand-dot">.</span></span></a>
 }
 
 export default function App() {
@@ -38,18 +17,17 @@ export default function App() {
 
   return (
     <main>
-      <div className="ambient-backdrop" aria-hidden="true"><span className="ambient-glow ambient-glow-a" /><span className="ambient-glow ambient-glow-b" /><span className="ambient-grid" /></div>
       <header className="site-header">
         <div className="header-inner">
           <Brand />
           <nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation">
-            <a href="#product" onClick={closeMenu}>{t.navProduct}</a>
-            <a href="#how-it-works" onClick={closeMenu}>{t.navHow}</a>
-            <a href="#artists" onClick={closeMenu}>{t.navArtists}</a>
+            <a href="#product" onClick={closeMenu}>Product</a>
+            <a href="#studio" onClick={closeMenu}>For artists</a>
+            <a href="#pricing" onClick={closeMenu}>Pricing</a>
           </nav>
           <div className="header-actions">
-            <a className="sign-in" href="#sign-in">{t.signIn}</a>
-            <a className="button button-small" href="#pricing">{t.getStarted}<ArrowRight size={15} /></a>
+            <a className="sign-in" href="#pricing">Sign in</a>
+            <a className="button button-small" href="#pricing">Try for free <ArrowRight size={15} /></a>
           </div>
           <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -59,108 +37,120 @@ export default function App() {
 
       <section className="hero section-shell" id="product">
         <div className="hero-copy">
-          
-          <h1>{t.titleA}<br /><span>{t.titleB}</span> {t.titleC}</h1>
-          <p className="hero-description">{t.description}</p>
+          <div className="eyebrow"><span className="eyebrow-line" /> A MORE CONSIDERED WAY TO CREATE STENCILS</div>
+          <h1>Your reference.<br /><span>A stencil, ready for skin.</span></h1>
+          <p className="hero-description">Turn portraits, drawings and tattoo references into clean stencil artwork. Shape the linework, keep the details that matter and prepare your next idea for the studio.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#pricing">{t.primary}<ArrowRight size={17} /></a>
-            <a className="text-link" href="#pricing">{t.secondary}<MoveUpRight size={16} /></a>
+            <a className="button button-primary" href="#pricing">Try for free <ArrowRight size={17} /></a>
+            <a className="text-link" href="#pricing">Explore plans <MoveUpRight size={16} /></a>
           </div>
-          <div className="hero-note"><ShieldCheck size={16} />{t.note}</div>
+          <div className="hero-note"><ShieldCheck size={16} /> Made to support the artist’s eye — never replace it.</div>
           <div className="free-stencils-note"><Sparkles size={17} /><span><strong>2 free stencil creations.</strong> No card. No trial. Start creating first.</span></div>
         </div>
         <div className="hero-visual">
-          <div className="visual-label">{t.previewLabel}</div>
+          <div className="visual-index"><span>01 / THE TRANSFORMATION</span><span>STENZY WORKSPACE</span></div>
           <div className="transformation-frame">
-            <img className="transformation-image" src="/assets/IMG-20261209-WA4973.jpg" alt="Tattoo reference artwork transformed into a clean black transfer stencil" />
+            <img className="transformation-image" src="/assets/IMG-20261209-WA4973.jpg" alt="Tattoo reference artwork and clean black stencil result" />
+            <div className="image-corner-note"><span className="corner-dot" /> STENCIL STUDY / 001</div>
           </div>
-          <div className="visual-caption"><span>{t.original}</span><span className="caption-line" /><span>{t.result}</span></div>
+          <div className="visual-caption"><span>FROM REFERENCE</span><span className="caption-line" /><span>TO STENCIL</span></div>
         </div>
       </section>
 
-      <section className="precision-band" id="artists">
-        <div className="section-shell precision-inner">
-          <div className="precision-icon"><ScanLine size={22} /></div>
-          <div><h2>{t.precision}</h2><p>{t.precisionText}</p></div>
-          <div className="precision-mark">ST / 01</div>
+      <section className="statement-band">
+        <div className="section-shell statement-inner">
+          <p>GOOD STENCIL WORK STARTS WITH <span>GOOD JUDGEMENT.</span></p>
+          <span className="statement-side">YOUR ART. YOUR DECISIONS.</span>
         </div>
       </section>
 
-      <section className="section-shell workflow-section" id="how-it-works">
-        <div className="section-heading">
-          <div className="eyebrow">{t.howEyebrow}</div><h2>{t.howTitle}</h2><p>{t.howText}</p>
+      <section className="editorial-section section-shell" id="studio">
+        <div className="editorial-intro">
+          <div className="eyebrow"><span className="eyebrow-line" /> BUILT AROUND THE ARTIST</div>
+          <h2>The reference is only the beginning.</h2>
+          <p>A useful stencil does more than trace an image. It gives you a clearer starting point while leaving the artistic decisions where they belong: in your hands.</p>
         </div>
-        <div className="workflow-grid">
-          <article className="workflow-card"><div className="step-top"><span>01</span><ImagePlus size={20} /></div><div className="step-icon"><ImagePlus size={24} /></div><h3>{t.step1}</h3><p>{t.step1Text}</p></article>
-          <article className="workflow-card featured-step"><div className="step-top"><span>02</span><WandSparkles size={20} /></div><div className="step-icon"><Layers3 size={24} /></div><h3>{t.step2}</h3><p>{t.step2Text}</p></article>
-          <article className="workflow-card"><div className="step-top"><span>03</span><Download size={20} /></div><div className="step-icon"><Download size={24} /></div><h3>{t.step3}</h3><p>{t.step3Text}</p></article>
+        <div className="editorial-feature">
+          <div className="editorial-image-wrap">
+            <img src="/assets/IMG-20261209-WA4973.jpg" alt="Detailed black tattoo stencil artwork on a clean light background" />
+            <span className="image-index">FIG. 01 — LINEWORK STUDY</span>
+          </div>
+          <div className="editorial-copy">
+            <span className="section-number">01 — KEEP THE CHARACTER</span>
+            <h3>Hold on to what makes the image yours.</h3>
+            <p>Facial features, lettering, silhouettes and defining shapes deserve attention. Start from the reference, then review the result with the eye of an artist.</p>
+            <div className="editorial-rule" />
+            <span className="editorial-foot">A CLEARER STARTING POINT. NOT A SHORTCUT FOR YOUR CRAFT.</span>
+          </div>
         </div>
       </section>
 
-      <section className="features-section">
+      <section className="capabilities-section">
         <div className="section-shell">
-          <div className="section-heading feature-heading"><div className="eyebrow">{t.featureEyebrow}</div><h2>{t.featureTitle}</h2></div>
-          <div className="features-grid" id="studio">
-            <article className="feature-card"><div className="feature-icon"><ShieldCheck size={21} /></div><h3>{t.feature1}</h3><p>{t.feature1Text}</p></article>
-            <article className="feature-card"><div className="feature-icon"><ScanLine size={21} /></div><h3>{t.feature2}</h3><p>{t.feature2Text}</p></article>
-            <article className="feature-card"><div className="feature-icon"><Download size={21} /></div><h3>{t.feature3}</h3><p>{t.feature3Text}</p></article>
+          <div className="capabilities-heading">
+            <div><div className="eyebrow"><span className="eyebrow-line" /> MADE FOR THE WORK THAT MATTERS</div><h2>Details first.<br /><span>Always.</span></h2></div>
+            <p>From the first upload to the final transfer, keep the process focused on the artwork — not a pile of unnecessary tools.</p>
+          </div>
+          <div className="capability-list">
+            <article className="capability-row"><div className="capability-icon"><ImagePlus size={22} /></div><div className="capability-main"><span>01 / START WITH YOUR IMAGE</span><h3>Bring the reference that inspires you.</h3><p>Portraits, drawings and tattoo concepts can all become a starting point for your stencil direction.</p></div><div className="capability-aside">UPLOAD<br />YOUR SOURCE</div></article>
+            <article className="capability-row"><div className="capability-icon"><SlidersHorizontal size={22} /></div><div className="capability-main"><span>02 / FIND THE RIGHT LINE</span><h3>Give the design its own visual language.</h3><p>Move toward fine linework, stronger contours or controlled shading, then inspect the details before you commit.</p></div><div className="capability-aside">SHAPE<br />THE DETAIL</div></article>
+            <article className="capability-row"><div className="capability-icon"><Printer size={22} /></div><div className="capability-main"><span>03 / PREPARE YOUR TRANSFER</span><h3>Make the next studio step clearer.</h3><p>Review the artwork and prepare a clean direction for your transfer workflow and print setup.</p></div><div className="capability-aside">REVIEW<br />AND PREPARE</div></article>
           </div>
         </div>
       </section>
 
-      <section className="section-shell pricing-section" id="pricing">
-        <div className="section-heading pricing-heading">
-          <div className="eyebrow">SIMPLE MONTHLY CAPACITY</div>
-          <h2>Room to create, at your pace.</h2>
-          <p>Begin with two free creations. Then choose a monthly allowance that matches the way you work.</p>
+      <section className="workflow-strip section-shell">
+        <div className="workflow-strip-heading"><span className="eyebrow"><span className="eyebrow-line" /> A SIMPLE WORKFLOW</span><h2>Less busywork.<br />More time for the art.</h2></div>
+        <div className="workflow-steps">
+          <div><span>01</span><strong>Upload</strong><p>Choose your reference.</p></div>
+          <div><span>02</span><strong>Generate</strong><p>Find your stencil direction.</p></div>
+          <div><span>03</span><strong>Refine</strong><p>Review the important details.</p></div>
+          <div><span>04</span><strong>Prepare</strong><p>Get ready for the studio.</p></div>
         </div>
-        <div className="pricing-grid">
-          <article className="price-card plan-hobby">
-            <div className="plan-topline"><span className="price-name">Hobby</span><span className="plan-fit">A PLACE TO START</span></div>
-            <p className="price-description">For artists who want a dependable place to start and room to develop their workflow.</p>
-            <div className="price-amount">$14<span> / month</span></div>
-            <div className="stencil-quota"><strong>30</strong><span>stencils included<br/>every month</span></div>
-            <div className="plan-rule"></div>
-            <ul><li>30 stencil generations per month</li><li>Essential refinement controls</li><li>High-resolution exports</li><li>Personal workspace</li></ul>
-            <a className="button price-button" href="#sign-up">Choose Hobby <ArrowRight size={16}/></a>
-          </article>
-          <article className="price-card price-card-featured plan-pro">
-            <div className="popular-ribbon">ARTIST FAVORITE</div>
-            <div className="plan-topline"><span className="price-name">Pro</span><span className="plan-fit">FOR REGULAR WORK</span></div>
-            <p className="price-description">For working artists who prepare references and designs throughout the week.</p>
-            <div className="price-amount">$29<span> / month</span></div>
-            <div className="stencil-quota"><strong>120</strong><span>stencils included<br/>every month</span></div>
-            <div className="plan-rule"></div>
-            <ul><li>120 stencil generations per month</li><li>Advanced refinement controls</li><li>High-resolution exports</li><li>Priority generation queue</li></ul>
-            <a className="button price-button" href="#sign-up">Choose Pro <ArrowRight size={16}/></a>
-          </article>
-          <article className="price-card plan-studio">
-            <div className="plan-topline"><span className="price-name">Studio</span><span className="plan-fit">FOR BUSY STUDIOS</span></div>
-            <p className="price-description">For busy studios that need more room for a steady flow of designs.</p>
-            <div className="price-amount">$69<span> / month</span></div>
-            <div className="stencil-quota"><strong>300</strong><span>stencils included<br/>every month</span></div>
-            <div className="plan-rule"></div>
-            <ul><li>300 stencil generations per month</li><li>All advanced refinement controls</li><li>High-resolution exports</li><li>Studio-ready workflow tools</li></ul>
-            <a className="button price-button" href="#sign-up">Choose Studio <ArrowRight size={16}/></a>
-          </article>
-        </div>
-        <p className="pricing-footnote"><ShieldCheck size={15}/> Try 2 stencil creations first. No credit card required.</p>
       </section>
 
-      <section className="section-shell final-cta">
+      <section className="pricing-section" id="pricing">
+        <div className="section-shell">
+          <div className="pricing-heading">
+            <div className="eyebrow"><span className="eyebrow-line" /> STRAIGHTFORWARD MONTHLY PLANS</div>
+            <h2>Room to create.<br /><span>At your pace.</span></h2>
+            <p>Start with two free stencil creations. When you need more, choose the monthly capacity that fits your practice.</p>
+          </div>
+          <div className="pricing-grid">
+            {plans.map((plan, index) => (
+              <article className={plan.featured ? 'price-card price-card-featured' : 'price-card'} key={plan.name}>
+                {plan.featured && <div className="popular-ribbon">MOST POPULAR</div>}
+                <div className="plan-topline"><span className="price-name">{plan.name}</span><span className="plan-fit">{plan.fit}</span></div>
+                <p className="price-description">{plan.description}</p>
+                <div className="price-amount">{plan.price}<span> / month</span></div>
+                <div className="quota-panel"><div><strong>{plan.quota}</strong><span>stencils / month</span></div><span className="quota-caption">MONTHLY<br />GENERATIONS</span></div>
+                <ul>{plan.features.map((feature) => <li key={feature}><Check size={15} />{feature}</li>)}</ul>
+                <a className="button price-button" href="#pricing">Choose {plan.name} <ArrowRight size={16} /></a>
+                <span className="plan-footnote">Monthly plan · Cancel anytime</span>
+              </article>
+            ))}
+          </div>
+          <p className="pricing-footnote"><ShieldCheck size={15} /> 2 free stencil creations to start. No credit card required.</p>
+        </div>
+      </section>
+
+      <section className="final-cta section-shell">
         <div className="cta-panel">
-          <div className="cta-spark"><Sparkles size={22} /></div>
-          <h2>{t.ctaTitle}</h2><p>{t.ctaText}</p>
-          <a className="button button-light" href="#how-it-works">{t.ctaButton}<ArrowRight size={17} /></a>
-          <div className="cta-decoration cta-decoration-one" /><div className="cta-decoration cta-decoration-two" />
+          <div className="cta-kicker">YOUR NEXT IDEA STARTS HERE</div>
+          <h2>Give every reference<br />a better starting point.</h2>
+          <p>Explore a more considered way to prepare tattoo stencil artwork.</p>
+          <a className="button button-light" href="#pricing">Try for free <ArrowRight size={17} /></a>
+          <span className="cta-serial">STENZY / FROM IMAGE TO PERFECT STENCIL</span>
         </div>
       </section>
 
       <footer className="site-footer">
-        <div className="section-shell footer-inner">
-          <div><Brand /><p>{t.footer}</p></div>
-          <div className="footer-right"><span>{t.footerNote}</span><a href="#privacy">{t.privacy}</a><a href="#terms">{t.terms}</a><span>© {new Date().getFullYear()} STENZY</span></div>
+        <div className="section-shell footer-main">
+          <div className="footer-brand-block"><Brand /><p>From Image to Perfect Stencil.</p><span>A considered workspace for tattoo artists who care about every line.</span></div>
+          <div className="footer-links"><span className="footer-label">EXPLORE</span><a href="#product">Product</a><a href="#studio">For artists</a><a href="#pricing">Pricing</a></div>
+          <div className="footer-links"><span className="footer-label">STENZY</span><a href="#pricing">Try for free</a><a href="#pricing">Sign in</a></div>
         </div>
+        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} STENZY. All rights reserved.</span><span>Made for the craft. Guided by the artist.</span></div>
       </footer>
     </main>
   )
