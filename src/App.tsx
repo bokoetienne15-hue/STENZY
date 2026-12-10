@@ -71,7 +71,7 @@ export default function App() {
         <div className="hero-visual">
           <div className="visual-label">{t.previewLabel}</div>
           <div className="transformation-frame">
-            <img className="transformation-image" src="/IMG-20261209-WA4973.jpg" alt="Tattoo reference artwork transformed into a clean black transfer stencil" />
+            <img className="transformation-image" src="/assets/IMG-20261209-WA4973.jpg" alt="Tattoo reference artwork transformed into a clean black transfer stencil" />
             <div className="floating-chip"><span className="chip-dot" />{t.ready}</div>
           </div>
           <div className="visual-caption"><span>{t.original}</span><span className="caption-line" /><span>{t.result}</span></div>
