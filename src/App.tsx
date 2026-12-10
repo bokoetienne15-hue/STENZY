@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const galleryImages = ['/assets/IMG-20261209-WA4973.jpg']
 
@@ -52,12 +52,15 @@ function AuthPage() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeImage, setActiveImage] = useState(0)
+  const touchStartX = useRef<number | null>(null)
+  const showPreviousImage = () => setActiveImage((current) => (current - 1 + galleryImages.length) % galleryImages.length)
+  const showNextImage = () => setActiveImage((current) => (current + 1) % galleryImages.length)
   const closeMenu = () => setMenuOpen(false)
   useEffect(() => {
     if (galleryImages.length < 2) return
     const interval = window.setInterval(() => setActiveImage((current) => (current + 1) % galleryImages.length), 3000)
     return () => window.clearInterval(interval)
-  }, [])
+  }, [activeImage])
   if (window.location.pathname === '/auth') return <AuthPage />
   const authSignup = '/auth?mode=signup'
   const authLogin = '/auth?mode=login'
@@ -98,10 +101,21 @@ export default function App() {
         </div>
         <div className="hero-visual">
           <div className="visual-index"><span>01 / THE TRANSFORMATION</span><span>STENZY WORKSPACE</span></div>
-          <div className="transformation-frame">
+          <div className="transformation-frame"
+            onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null }}
+            onTouchEnd={(event) => {
+              if (touchStartX.current === null || galleryImages.length < 2) return
+              const delta = event.changedTouches[0].clientX - touchStartX.current
+              if (Math.abs(delta) > 45) delta < 0 ? showNextImage() : showPreviousImage()
+              touchStartX.current = null
+            }}>
             <img className="transformation-image" src={galleryImages[activeImage]} alt="Tattoo reference artwork and clean black stencil result" />
-            {galleryImages.length > 1 && <div className="gallery-dots" aria-label="Image gallery">{galleryImages.map((image, index) => <span key={image} className={index === activeImage ? "active" : ""} />)}</div>}
-            <div className="image-corner-note"><span className="corner-dot" /> STENCIL STUDY / 001</div>
+            {galleryImages.length > 1 && <>
+              <button className="gallery-arrow gallery-arrow-prev" type="button" aria-label="Previous image" onClick={showPreviousImage}><ArrowLeft size={18} /></button>
+              <button className="gallery-arrow gallery-arrow-next" type="button" aria-label="Next image" onClick={showNextImage}><ArrowRight size={18} /></button>
+              <div className="gallery-dots" aria-label="Choose an image">{galleryImages.map((image, index) => <button key={image} type="button" aria-label={`Show image ${index + 1}`} aria-pressed={index === activeImage} className={index === activeImage ? "active" : ""} onClick={() => setActiveImage(index)} />)}</div>
+            </>}
+            <div className="image-corner-note"><span className="corner-dot" /> STENCIL STUDY / {String(activeImage + 1).padStart(3, '0')}</div>
           </div>
           <div className="visual-caption"><span>FROM REFERENCE</span><span className="caption-line" /><span>TO STENCIL</span></div>
         </div>
