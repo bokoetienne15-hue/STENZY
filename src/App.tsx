@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ImagePlus, Menu, MoveUpRight, Printer, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const galleryImages = ['/assets/IMG-20261209-WA4973.jpg']
@@ -26,13 +26,13 @@ function AuthPage() {
   }
   return (
     <main className="auth-page">
-      <header className="auth-header"><a className="brand" href="/"><span className="brand-word">STENZY<span className="brand-dot">.</span></span></a><a className="auth-back" href="/">Back to website</a></header>
+      <header className="auth-header"><a className="auth-back" href="/" aria-label="Back"><ArrowLeft size={20} strokeWidth={2} /></a><a className="brand" href="/"><span className="brand-word">STENZY<span className="brand-dot">.</span></span></a></header>
       <section className="auth-layout">
         <div className="auth-intro"><span className="auth-eyebrow">YOUR CREATIVE WORKSPACE</span><h1>{isSignup ? 'Make room for your next idea.' : 'Welcome back.'}</h1><p>{isSignup ? 'Create your STENZY account and turn your references into stencil-ready artwork.' : 'Sign in to return to your STENZY workspace.'}</p><div className="auth-promise"><span>2 FREE STENCIL CREATIONS</span><span>NO CREDIT CARD REQUIRED</span></div></div>
         <div className="auth-card">
           <div className="auth-tabs"><button className={isSignup ? 'active' : ''} onClick={() => changeMode('signup')}>Create account</button><button className={!isSignup ? 'active' : ''} onClick={() => changeMode('login')}>Sign in</button></div>
           <h2>{isSignup ? 'Create your account' : 'Sign in to STENZY'}</h2><p className="auth-subtitle">{isSignup ? 'Start with two free stencil creations.' : 'Enter your details to continue.'}</p>
-          <button className="google-auth" type="button" onClick={() => setNotice('Google sign-in will be available once Firebase Authentication is connected.')}>Continue with Google</button>
+          <button className="google-auth" type="button" onClick={() => setNotice('Google sign-in will be available once Firebase Authentication is connected.')}><svg className="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.73 7.18l7.66 5.94c4.47-4.13 7.14-10.2 7.14-17.59Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>Continue with Google</button>
           <div className="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
           <form onSubmit={(event) => { event.preventDefault(); setNotice('Your form is ready. Real account creation and sign-in will activate once Firebase Authentication is connected.') }}>
             {isSignup && <label>Full name<input type="text" name="name" placeholder="Your name" autoComplete="name" required /></label>}
