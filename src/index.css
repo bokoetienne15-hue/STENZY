@@ -463,3 +463,96 @@ main{background:#fff}
  .pricing-section{padding-top:70px;padding-bottom:75px}
  .final-cta{padding-top:62px;padding-bottom:62px}
 }
+
+
+/* STENZY / Stripe-inspired editorial system — original brand application */
+:root{
+  --blue:#315bff;
+  --ink:#061b31;
+  --muted:#50617a;
+  --line:#e5edf5;
+}
+body{color:#061b31;background:#fff}
+.site-header{height:76px;background:rgba(255,255,255,.96);border-bottom:1px solid #e5edf5}
+.header-inner{max-width:1240px}
+.main-nav{gap:34px}
+.main-nav a,.sign-in{font-size:13px;color:#50617a;font-weight:600}
+.brand-logo{width:164px}
+.button{border-radius:999px;min-height:48px;padding:0 23px;font-weight:700;letter-spacing:-.1px}
+.button-small{min-height:40px;border-radius:999px;background:#315bff}
+.button-primary{background:#315bff;box-shadow:none}
+.button-primary:hover,.button-small:hover{background:#244be0;box-shadow:0 7px 18px rgba(49,91,255,.16)}
+.hero{max-width:1160px;min-height:660px;gap:72px;padding-top:82px;padding-bottom:86px}
+.hero h1{max-width:640px;font-size:clamp(48px,5.3vw,70px);line-height:1.04;letter-spacing:-.055em;color:#061b31;font-weight:700}
+.hero h1 span{color:#315bff}
+.hero-description{max-width:485px;color:#50617a;font-size:17px;line-height:1.65}
+.hero-actions{gap:25px;margin-top:34px}
+.hero-note{font-size:12px;color:#63748a}
+.free-stencils-note{max-width:450px;background:#f8fafd;border:1px solid #e5edf5;border-radius:12px;box-shadow:none;padding:13px 15px}
+.hero-visual{min-height:480px;background:radial-gradient(ellipse at 52% 48%,#edf3ff 0%,rgba(245,248,255,.6) 46%,transparent 74%)}
+.transformation-frame{width:min(100%,480px);padding:10px;border:1px solid #e5edf5;border-radius:12px;box-shadow:0 18px 48px rgba(6,27,49,.09);transform:none;animation:none}
+.transformation-image{max-height:430px;border-radius:6px}
+.visual-label{font-size:10px;letter-spacing:1.2px;color:#50617a}
+.visual-caption{color:#50617a;font-size:10px;letter-spacing:.9px}
+.precision-band{background:#f8fafd;border-color:#e5edf5}
+.precision-inner{min-height:140px}
+.precision-icon{background:#eef3ff;border:1px solid #dfe8ff;color:#315bff;border-radius:12px}
+.precision-inner h2{font-size:19px;color:#061b31}
+.precision-inner p{font-size:13px;color:#50617a}
+.workflow-section{padding-top:116px;padding-bottom:120px}
+.section-heading{max-width:650px;margin-bottom:48px}
+.section-heading h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.045em;color:#061b31;line-height:1.1}
+.section-heading p{font-size:16px;line-height:1.65;color:#50617a}
+.eyebrow{font-size:10px;letter-spacing:1.35px;color:#315bff}
+.workflow-grid,.features-grid{gap:16px}
+.workflow-card,.feature-card{background:#fff;border:1px solid #e5edf5;border-radius:13px;box-shadow:none;padding:28px;min-height:220px}
+.workflow-card:hover,.feature-card:hover{transform:none!important;box-shadow:none!important;border-color:#cbd8ff}
+.featured-step{background:#f8fafd;border-color:#dfe8ff}
+.step-icon,.feature-icon{background:#eef3ff;border:1px solid #e0e9ff;color:#315bff;border-radius:11px;box-shadow:none}
+.workflow-card h3,.feature-card h3{font-size:17px;color:#061b31;letter-spacing:-.35px}
+.workflow-card p,.feature-card p{font-size:13px;line-height:1.65;color:#50617a}
+.features-section{padding:104px 0 112px;background:#f8fafd;border-color:#e5edf5}
+.pricing-section{padding-top:112px;padding-bottom:116px}
+.pricing-heading{max-width:720px}
+.pricing-heading h2{font-size:clamp(36px,4.2vw,50px);letter-spacing:-.05em}
+.pricing-heading p{font-size:16px}
+.price-card{border:1px solid #e5edf5;border-radius:14px;box-shadow:none;padding:32px 30px 28px}
+.price-card:hover{transform:none!important;box-shadow:0 12px 28px rgba(6,27,49,.06)}
+.price-card-featured{background:#061b31;border:1px solid #061b31;box-shadow:0 14px 35px rgba(6,27,49,.12)}
+.price-card-featured:hover{box-shadow:0 14px 35px rgba(6,27,49,.12)}
+.price-button{border-radius:999px;min-height:48px}
+.price-card-featured .price-button{background:#fff;color:#061b31;border-color:#fff}
+.price-card-featured .price-button:hover{background:#edf3ff}
+.popular-ribbon{border-radius:999px}
+.final-cta{padding-top:92px;padding-bottom:92px}
+.cta-panel{border-radius:16px;background:#061b31;padding:76px 32px}
+.button-light{border-radius:999px}
+.site-footer{border-top:1px solid #e5edf5}
+.footer-right{color:#63748a}
+@media(max-width:850px){
+ .hero{gap:38px;padding-top:68px;padding-bottom:70px}
+ .hero h1{font-size:clamp(42px,6vw,58px)}
+ .workflow-section{padding-top:84px;padding-bottom:88px}
+ .features-section{padding:78px 0 84px}
+ .pricing-section{padding-top:82px;padding-bottom:88px}
+}
+@media(max-width:720px){
+ .site-header{height:68px}
+ .brand-logo{width:146px}
+ .hero{padding-top:58px;padding-bottom:56px;gap:24px}
+ .hero h1{font-size:clamp(40px,10.5vw,50px);letter-spacing:-.05em}
+ .hero-description{font-size:15px;line-height:1.65}
+ .hero-visual{min-height:330px}
+ .transformation-frame{width:88%;transform:none;animation:none}
+ .workflow-section{padding-top:72px;padding-bottom:74px}
+ .section-heading h2{font-size:34px}
+ .workflow-card,.feature-card{padding:24px;min-height:0}
+ .features-section{padding:68px 0 72px}
+ .pricing-section{padding-top:72px;padding-bottom:76px}
+ .price-card{padding:27px 23px 24px}
+ .final-cta{padding-top:62px;padding-bottom:62px}
+ .cta-panel{padding:55px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ambient-backdrop:before,.ambient-backdrop:after,.transformation-frame{animation:none!important}
+}
