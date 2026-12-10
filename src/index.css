@@ -332,3 +332,89 @@ main { position: relative; isolation: isolate; }
  .popular-ribbon{top:14px;right:14px}
  .pricing-footnote{align-items:flex-start;line-height:1.6;text-align:left}
 }
+
+
+/* STENZY art direction: calm editorial layout, one flowing backdrop and a moving artwork */
+html{scroll-behavior:auto}
+body{background:#fff}
+main{background:#fff}
+.site-header{background:#fff;border-bottom:1px solid #e8edf5;backdrop-filter:none}
+.ambient-backdrop{height:1100px;inset:0 0 auto;background:none;mask-image:none;opacity:1}
+.ambient-grid,.ambient-glow{display:none}
+.ambient-backdrop:before,.ambient-backdrop:after{content:"";position:absolute;pointer-events:none;left:-18%;width:136%;height:580px;border-radius:48% 52% 45% 55%;filter:blur(34px)}
+.ambient-backdrop:before{top:60px;background:radial-gradient(ellipse at 28% 45%,rgba(76,130,255,.11),transparent 48%),radial-gradient(ellipse at 72% 55%,rgba(69,177,214,.09),transparent 46%);animation:sea-current-one 30s ease-in-out infinite alternate}
+.ambient-backdrop:after{top:260px;background:radial-gradient(ellipse at 70% 40%,rgba(95,147,255,.10),transparent 50%),radial-gradient(ellipse at 25% 65%,rgba(85,193,210,.07),transparent 46%);animation:sea-current-two 38s ease-in-out infinite alternate}
+@keyframes sea-current-one{0%{transform:translate3d(-2%,0,0) rotate(-3deg) scale(1)}100%{transform:translate3d(5%,22px,0) rotate(4deg) scale(1.08)}}
+@keyframes sea-current-two{0%{transform:translate3d(3%,12px,0) rotate(3deg) scale(1.04)}100%{transform:translate3d(-5%,-18px,0) rotate(-4deg) scale(.96)}}
+.hero{min-height:680px}
+.hero-visual{background:transparent;border:0;border-radius:0;box-shadow:none}
+.transformation-frame{width:min(100%,500px);padding:12px;border:1px solid #e2e7ef;border-radius:3px;background:#fff;box-shadow:0 24px 55px rgba(20,35,65,.13);transform:rotate(-5deg);animation:artwork-drift 22s ease-in-out infinite alternate}
+.transformation-image{border-radius:0;max-height:440px}
+@keyframes artwork-drift{0%{transform:translate3d(-8px,8px,0) rotate(-5deg)}100%{transform:translate3d(12px,-13px,0) rotate(-3.5deg)}}
+.visual-label{color:#68758a}
+.floating-chip{display:none!important}
+.visual-caption{transform:rotate(-2deg);margin-top:34px}
+.eyebrow-mark{display:none}
+.eyebrow{letter-spacing:1.2px}
+.hero h1{letter-spacing:-3.4px}
+.button,.workflow-card,.price-card,.feature-card,.main-nav a,.sign-in{transition:none!important}
+.button:hover,.workflow-card:hover,.feature-card:hover,.price-card:hover{transform:none!important;box-shadow:inherit}
+.workflow-card:after{display:none}
+.precision-icon,.step-icon,.feature-icon{box-shadow:none}
+.workflow-card,.feature-card{border-radius:8px;box-shadow:none}
+.featured-step{background:#fff;border-color:#e5eaf2}
+.features-section{background:#f8f9fb}
+.cta-panel{border-radius:8px;box-shadow:none;background:#14213d}
+.cta-panel:before,.cta-panel:after{display:none}
+.cta-decoration,.cta-spark{display:none}
+.free-stencils-note{border-radius:5px;box-shadow:none;background:#f7f9fc;border-color:#e6ebf3}
+.pricing-section{padding-top:110px;padding-bottom:115px}
+.pricing-heading{margin-bottom:54px}
+.pricing-heading h2{font-size:clamp(34px,4vw,48px);letter-spacing:-1.8px}
+.pricing-grid{gap:18px;align-items:stretch}
+.price-card{overflow:visible;display:flex;flex-direction:column;min-height:530px;padding:31px 28px 27px;border:1px solid #dfe5ee;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(17,34,68,.055)}
+.price-card:before{display:none}
+.price-card:hover{border-color:#dfe5ee;box-shadow:0 8px 24px rgba(17,34,68,.055)}
+.plan-topline{gap:10px}
+.price-name{font-size:21px;letter-spacing:-.7px}
+.plan-fit{font-size:9px;letter-spacing:1.05px}
+.price-description{min-height:55px;margin:14px 0 24px;font-size:12px;line-height:1.75;color:#697586}
+.price-amount{font-size:48px;letter-spacing:-2.7px}
+.price-amount span{font-size:12px;letter-spacing:0;color:#778295}
+.stencil-quota{margin:22px 0 6px;padding:16px 0;border:0;border-top:1px solid #e8edf4;border-bottom:1px solid #e8edf4;border-radius:0;background:transparent}
+.stencil-quota strong{font-size:34px;color:#17233d}
+.stencil-quota span{font-size:11px;color:#697586;font-weight:600}
+.plan-rule{display:none}
+.price-card ul{gap:15px;margin:22px 0 30px}
+.price-card li{font-size:12px;color:#4f5d70}
+.price-card li:before{content:"";display:inline-block;width:6px;height:6px;margin:0 12px 1px 1px;border-radius:50%;background:#315bff}
+.price-button{margin-top:auto;width:100%;min-height:50px;border:1px solid #17233d;border-radius:5px;background:#fff;color:#17233d;box-shadow:none}
+.price-button:hover{background:#17233d;color:#fff}
+.price-card-featured{border:1px solid #17233d;border-radius:12px;background:#17233d;color:#fff;box-shadow:0 16px 34px rgba(15,29,56,.16)}
+.price-card-featured:hover{border-color:#17233d;box-shadow:0 16px 34px rgba(15,29,56,.16)}
+.price-card-featured .price-name,.price-card-featured .price-amount{color:#fff}
+.price-card-featured .plan-fit,.price-card-featured .price-description,.price-card-featured .price-amount span,.price-card-featured .stencil-quota span{color:#c4cede}
+.price-card-featured .stencil-quota{border-color:rgba(255,255,255,.18)}
+.price-card-featured .stencil-quota strong{color:#fff}
+.price-card-featured li{color:#e3e8f0}
+.price-card-featured li:before{background:#86a5ff}
+.price-card-featured .price-button{border-color:#fff;background:#fff;color:#17233d}
+.price-card-featured .price-button:hover{background:#e8edfa}
+.popular-ribbon{top:-12px;right:22px;padding:7px 12px;border-radius:3px;background:#315bff;box-shadow:none;font-size:8px;letter-spacing:1px}
+.pricing-footnote{margin-top:28px}
+@media(max-width:850px){.pricing-grid{max-width:540px;gap:18px}.price-card{min-height:0}.price-card-featured{transform:none}.price-card-featured:hover{transform:none}}
+@media(max-width:720px){
+ .hero{min-height:0}
+ .hero-visual{min-height:360px;margin:10px 0 0}
+ .transformation-frame{width:86%;transform:rotate(-4deg);animation:artwork-drift-mobile 22s ease-in-out infinite alternate}
+ @keyframes artwork-drift-mobile{0%{transform:translate3d(-5px,5px,0) rotate(-4deg)}100%{transform:translate3d(8px,-8px,0) rotate(-2.5deg)}}
+ .visual-caption{margin-top:23px}
+ .pricing-section{padding-top:76px;padding-bottom:82px}
+ .pricing-heading{margin-bottom:35px}
+ .price-card{padding:27px 24px 24px}
+ .price-card-featured{transform:none}
+ .price-card-featured:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .ambient-backdrop:before,.ambient-backdrop:after,.transformation-frame{animation:none!important}
+}
